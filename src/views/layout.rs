@@ -12,12 +12,19 @@ pub fn SiteLayout() -> Element {
         | Route::DownloadPlayer {}
         | Route::DownloadCli {} => (false, false, true, false),
         Route::DocsIndex {} | Route::DocsPage { .. } => (false, false, false, true),
+        Route::PageNotFound { .. } => (false, false, false, false),
+    };
+    let title = if matches!(current, Route::PageNotFound { .. }) {
+        "404 · Page not found | Proteus Audio"
+    } else {
+        "Proteus Audio"
     };
 
     let nav_inactive = "rounded-sm border border-transparent px-3.5 py-2 text-sm font-semibold text-[var(--text)] transition hover:bg-[rgba(25,120,164,0.08)] hover:text-[var(--primary-deep)]";
     let nav_active = "rounded-sm border border-[rgba(25,120,164,0.35)] bg-[rgba(25,120,164,0.12)] px-3.5 py-2 text-sm font-semibold text-[var(--primary-deep)]";
 
     rsx! {
+        document::Title { "{title}" }
         div {
             class: "min-h-screen",
             div {

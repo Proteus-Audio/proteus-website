@@ -2,7 +2,7 @@ use dioxus::prelude::*;
 
 use views::{
     About, DocsIndex, DocsPage, DownloadAuthor, DownloadCli, DownloadPlayer, Downloads, Landing,
-    SiteLayout,
+    PageNotFound, SiteLayout,
 };
 
 mod components;
@@ -28,6 +28,8 @@ enum Route {
         DocsIndex {},
         #[route("/docs/:..segments")]
         DocsPage { segments: Vec<String> },
+        #[route("/:..segments")]
+        PageNotFound { segments: Vec<String> },
 }
 
 const SITE_CSS: Asset = asset!("/assets/styling/main.css");
