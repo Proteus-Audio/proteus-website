@@ -1,6 +1,12 @@
 mod about;
 pub use about::About;
 
+mod app_author;
+pub use app_author::AppAuthor;
+
+mod app_player;
+pub use app_player::AppPlayer;
+
 mod downloads;
 pub use downloads::Downloads;
 

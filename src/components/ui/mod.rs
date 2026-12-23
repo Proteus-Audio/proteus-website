@@ -11,4 +11,6 @@ mod shared;
 mod types;
 
 pub use desktop_download_panel::DesktopAppDownloadPanel;
-pub use shared::{CtaLink, DownloadCard, InfoCard, SectionPanel};
+pub use shared::{
+    CtaLink, DownloadCard, FeatureVideo, InfoCard, Screenshot, SectionPanel, ShortcutTable,
+};

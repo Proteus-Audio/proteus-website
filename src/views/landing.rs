@@ -1,4 +1,4 @@
-use crate::components::{CtaLink, InfoCard};
+use crate::components::{CtaLink, InfoCard, Screenshot, SectionPanel};
 use crate::Route;
 use dioxus::prelude::*;
 
@@ -59,6 +59,38 @@ pub fn Landing() -> Element {
             InfoCard {
                 title: "Rust + Desktop Tooling".to_string(),
                 description: "The authoring workflow is built with modern Rust-driven tooling for performance and maintainability.".to_string(),
+            }
+        }
+
+        SectionPanel {
+            h2 { class: "text-2xl font-bold text-[var(--text)]", "The Applications" }
+            p {
+                class: "mt-3 max-w-3xl text-sm leading-7 text-muted md:text-base",
+                "Build a variable recording in Proteus Author, then play it back in Proteus Player. Both run on macOS, Windows, and Linux."
+            }
+            div { class: "mt-5 grid items-start gap-6 md:grid-cols-2",
+                article { class: "space-y-3",
+                    Screenshot {
+                        src: "/images/apps/author-overview.webp",
+                        alt: "Proteus Author with named tracks, waveforms, level meters, and an effects chain",
+                        width: 2480,
+                        height: 1880,
+                    }
+                    h3 { class: "text-lg font-semibold text-[var(--text)]", "Proteus Author" }
+                    p { class: "text-sm leading-6 text-muted", "Group alternate takes into tracks, choose where they reshuffle, mix them, and export a single .prot file." }
+                    CtaLink { to: Route::AppAuthor {}, label: "Explore Author".to_string(), primary: false }
+                }
+                article { class: "space-y-3",
+                    Screenshot {
+                        src: "/images/apps/player-playing.webp",
+                        alt: "Proteus Player playing a file, with timeline, reset, pause, shuffle, and volume controls",
+                        width: 700,
+                        height: 272,
+                    }
+                    h3 { class: "text-lg font-semibold text-[var(--text)]", "Proteus Player" }
+                    p { class: "text-sm leading-6 text-muted", "A small, focused window for each file. Press shuffle to draw a new combination of takes." }
+                    CtaLink { to: Route::AppPlayer {}, label: "Explore Player".to_string(), primary: false }
+                }
             }
         }
     }

@@ -1,4 +1,5 @@
 use crate::components::{DesktopAppDownloadPanel, SectionPanel};
+use crate::Route;
 use dioxus::prelude::*;
 
 #[component]
@@ -12,6 +13,16 @@ pub fn DownloadPlayer() -> Element {
                 github_latest_api_url: "https://api.github.com/repos/Proteus-Audio/proteus-player/releases/latest".to_string(),
                 fallback_release_url: "https://github.com/Proteus-Audio/proteus-player/releases/latest".to_string(),
                 repo_url: "https://github.com/Proteus-Audio/proteus-player".to_string(),
+            }
+            p {
+                class: "mt-4 text-sm text-muted",
+                "New to Proteus Player? "
+                Link {
+                    to: Route::AppPlayer {},
+                    class: "underline decoration-[var(--primary)] decoration-1 underline-offset-2 hover:text-[var(--primary-deep)]",
+                    "See its features and screenshots"
+                }
+                "."
             }
         }
     }
