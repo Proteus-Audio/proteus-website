@@ -4,16 +4,18 @@ use dioxus::prelude::*;
 #[component]
 pub fn SiteLayout() -> Element {
     let current: Route = use_route();
-    let (is_landing, is_about, is_downloads, is_docs) = match &current {
-        Route::Landing {} => (true, false, false, false),
-        Route::About {} => (false, true, false, false),
+    let is_landing = matches!(current, Route::Landing {});
+    let is_author = matches!(current, Route::AppAuthor {});
+    let is_player = matches!(current, Route::AppPlayer {});
+    let is_about = matches!(current, Route::About {});
+    let is_downloads = matches!(
+        current,
         Route::Downloads {}
-        | Route::DownloadAuthor {}
-        | Route::DownloadPlayer {}
-        | Route::DownloadCli {} => (false, false, true, false),
-        Route::DocsIndex {} | Route::DocsPage { .. } => (false, false, false, true),
-        Route::PageNotFound { .. } => (false, false, false, false),
-    };
+            | Route::DownloadAuthor {}
+            | Route::DownloadPlayer {}
+            | Route::DownloadCli {}
+    );
+    let is_docs = matches!(current, Route::DocsIndex {} | Route::DocsPage { .. });
     let title = if matches!(current, Route::PageNotFound { .. }) {
         "404 · Page not found | Proteus Audio"
     } else {
@@ -76,6 +78,8 @@ pub fn SiteLayout() -> Element {
 
                         nav { class: "flex flex-wrap gap-1.5",
                             Link { to: Route::Landing {}, class: if is_landing { nav_active } else { nav_inactive }, "Home" }
+                            Link { to: Route::AppAuthor {}, class: if is_author { nav_active } else { nav_inactive }, "Author" }
+                            Link { to: Route::AppPlayer {}, class: if is_player { nav_active } else { nav_inactive }, "Player" }
                             Link { to: Route::About {}, class: if is_about { nav_active } else { nav_inactive }, "About" }
                             Link { to: Route::Downloads {}, class: if is_downloads { nav_active } else { nav_inactive }, "Downloads" }
                             Link { to: Route::DocsIndex {}, class: if is_docs { nav_active } else { nav_inactive }, "Docs" }

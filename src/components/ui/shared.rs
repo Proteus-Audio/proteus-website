@@ -54,3 +54,74 @@ pub fn CtaLink(to: Route, label: String, primary: bool) -> Element {
         }
     }
 }
+
+/// Application screenshot served from `/public/images`.
+///
+/// `width` and `height` are the intrinsic pixel size, so the browser can
+/// reserve space before the image loads.
+#[component]
+pub fn Screenshot(
+    src: String,
+    alt: String,
+    width: u32,
+    height: u32,
+    caption: Option<String>,
+    #[props(default = true)] lazy: bool,
+) -> Element {
+    rsx! {
+        figure {
+            img {
+                class: "block h-auto w-full rounded-sm border border-[var(--line)]",
+                src,
+                alt,
+                width: "{width}",
+                height: "{height}",
+                loading: if lazy { "lazy" } else { "eager" },
+            }
+            if let Some(caption) = caption {
+                figcaption { class: "mt-2 text-sm leading-6 text-muted", "{caption}" }
+            }
+        }
+    }
+}
+
+/// Silent, looping feature demo served from `/public/video`.
+#[component]
+pub fn FeatureVideo(src: String, poster: String, label: String) -> Element {
+    rsx! {
+        video {
+            class: "w-full rounded-sm border border-[var(--line)] bg-black object-cover",
+            src,
+            poster,
+            aria_label: label,
+            autoplay: true,
+            muted: true,
+            r#loop: true,
+            playsinline: true,
+            preload: "metadata",
+        }
+    }
+}
+
+/// Two-column list of actions and the keys that trigger them.
+#[component]
+pub fn ShortcutTable(shortcuts: Vec<(&'static str, &'static str)>) -> Element {
+    rsx! {
+        table { class: "w-full text-left text-sm",
+            thead { class: "sr-only",
+                tr {
+                    th { scope: "col", "Action" }
+                    th { scope: "col", "Keys" }
+                }
+            }
+            tbody {
+                for (action, keys) in shortcuts {
+                    tr { key: "{action}", class: "border-b border-[var(--line)] last:border-b-0",
+                        td { class: "py-2 pr-4 text-muted", "{action}" }
+                        td { class: "py-2 text-right font-semibold text-[var(--text)]", "{keys}" }
+                    }
+                }
+            }
+        }
+    }
+}

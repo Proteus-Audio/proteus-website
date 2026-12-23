@@ -1,8 +1,8 @@
 use dioxus::prelude::*;
 
 use views::{
-    About, DocsIndex, DocsPage, DownloadAuthor, DownloadCli, DownloadPlayer, Downloads, Landing,
-    PageNotFound, SiteLayout,
+    About, AppAuthor, AppPlayer, DocsIndex, DocsPage, DownloadAuthor, DownloadCli, DownloadPlayer,
+    Downloads, Landing, PageNotFound, SiteLayout,
 };
 
 mod components;
@@ -16,6 +16,10 @@ enum Route {
         Landing {},
         #[route("/about")]
         About {},
+        #[route("/author")]
+        AppAuthor {},
+        #[route("/player")]
+        AppPlayer {},
         #[route("/downloads")]
         Downloads {},
         #[route("/downloads/author")]
